@@ -17,6 +17,8 @@ namespace ToDoHWork2
         public MainWindow()
         {
             InitializeComponent();
+            H.UI.Glass.Attach(this,false);
+            Title = "H Suite  ·  " + Title;
             Me = this;
             Closing += MainWindow_Closing;
             var publisher = new CompanionStatus.Publisher("todo", () => WorkList.Items.Count);
