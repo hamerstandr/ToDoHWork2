@@ -143,7 +143,7 @@ namespace ToDoHWork2.Services.Dashboard
         /// <summary>
         /// اسکن تمام افزونه‌ها برای بررسی وضعیت نصب بودن
         /// </summary>
-        public async Task ScanAllAddonsAsync()
+        public async System.Threading.Tasks.Task ScanAllAddonsAsync()
         {
             foreach (var addon in _addons)
             {
@@ -154,9 +154,9 @@ namespace ToDoHWork2.Services.Dashboard
         /// <summary>
         /// اسکن یک افزونه خاص برای بررسی وضعیت نصب بودن
         /// </summary>
-        private async Task ScanAddonAsync(AddonInfo addon)
+        private async System.Threading.Tasks.Task ScanAddonAsync(AddonInfo addon)
         {
-            await Task.Run(() =>
+            await System.Threading.Tasks.Task.Run(() =>
             {
                 var previousStatus = addon.Status;
                 bool wasInstalled = addon.IsInstalled;

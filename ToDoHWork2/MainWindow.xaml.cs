@@ -12,13 +12,15 @@ namespace ToDoHWork2
         public static MainWindow? Me { get; private set; }
         private readonly Database _database = new();
 
-        public Database Database => _database;
+        internal Database Database => _database;
 
         public MainWindow()
         {
             InitializeComponent();
             Me = this;
             Closing += MainWindow_Closing;
+            var publisher = new CompanionStatus.Publisher("todo", () => WorkList.Items.Count);
+            Closed += (_, _) => publisher.Dispose();
 
             foreach (var tasks in Database.Data.Works)
             {

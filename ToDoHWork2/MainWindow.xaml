@@ -3,8 +3,16 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="To Do H" Height="500" Width="600"
         WindowStartupLocation="CenterScreen">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#BEEAE7" Offset="0"/>
+            <GradientStop Color="#E9F3FF" Offset="0.48"/>
+            <GradientStop Color="#D5D5F9" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Border Background="#99FFFFFF" CornerRadius="18" BorderBrush="#E6FFFFFF" BorderThickness="1" Margin="10" Padding="6">
     <Grid>
-        <TabControl x:Name="WorkList" TabStripPlacement="Right">
+        <TabControl x:Name="WorkList" TabStripPlacement="Right" Margin="0,44,0,0" Background="#96FFFFFF" BorderThickness="0">
             <TabControl.Resources>
                 <Style TargetType="TabItem">
                     <Setter Property="Width" Value="150"/>
@@ -22,10 +30,11 @@
                 FontWeight="Bold"
                 HorizontalAlignment="Right"
                 VerticalAlignment="Top"
-                Margin="10"
+                Margin="0,1,6,0" ToolTip="دفتر جدید"
                 Click="Add_Click"
-                Background="#4CAF50"
+                Background="#087678"
                 Foreground="White"
                 BorderThickness="0"/>
     </Grid>
+</Border>
 </Window>

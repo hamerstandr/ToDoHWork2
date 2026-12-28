@@ -24,7 +24,8 @@ namespace ToDoHWork2.Services.Dashboard
                 _isEnabled = value;
                 if (value && _httpClient == null)
                 {
-                    _httpClient = new HttpClient();
+                    _httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false, UseProxy = false })
+                    { Timeout = TimeSpan.FromSeconds(2), MaxResponseContentBufferSize = 1048576 };
                 }
             }
         }
@@ -34,7 +35,12 @@ namespace ToDoHWork2.Services.Dashboard
         /// </summary>
         public void SetApiEndpoint(string endpoint)
         {
-            _apiEndpoint = endpoint;
+            if (!Uri.TryCreate(endpoint, UriKind.Absolute, out var uri) ||
+                uri.Scheme != Uri.UriSchemeHttp || uri.Host != "127.0.0.1" ||
+                uri.UserInfo.Length != 0 || uri.AbsolutePath != "/" ||
+                uri.Query.Length != 0 || uri.Fragment.Length != 0)
+                throw new ArgumentException("Expected http://127.0.0.1:port", nameof(endpoint));
+            _apiEndpoint = uri.GetLeftPart(UriPartial.Authority);
         }
 
         /// <summary>
@@ -73,7 +79,7 @@ namespace ToDoHWork2.Services.Dashboard
 
             try
             {
-                var response = await _httpClient.GetAsync($"{_apiEndpoint}/api/status");
+                using var response = await _httpClient.GetAsync($"{_apiEndpoint}/api/status");
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
@@ -106,7 +112,7 @@ namespace ToDoHWork2.Services.Dashboard
 
             try
             {
-                var response = await _httpClient.GetAsync($"{_apiEndpoint}/api/downloads/active");
+                using var response = await _httpClient.GetAsync($"{_apiEndpoint}/api/downloads/active");
                 if (response.IsSuccessStatusCode)
                 {
                     var content = await response.Content.ReadAsStringAsync();
