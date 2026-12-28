@@ -10,6 +10,7 @@ namespace ToDoHWork2
     {
         protected override void OnStartup(StartupEventArgs e)
         {
+            H.UI.Glass.Install();
             base.OnStartup(e);
             
             // Initialize Dashboard Addon Service
