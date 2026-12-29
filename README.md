@@ -22,6 +22,14 @@ dotnet exec ToDoHWork2/bin/Release/net10.0-windows/ToDoHWork2.dll --test-layout 
 
 آزمون سوم چهار اندازهٔ پنجره، افزودن کار و فهرست، پیشرفت و آیکن دیالوگ را با دادهٔ مصنوعی و بدون ذخیره‌سازی شخصی می‌سنجد. آزمون واقعی همین رابط در نسخهٔ یکپارچه ثبت شده است؛ وضعیت ساخت مستقل را از [Actions](https://github.com/hamerstandr/ToDoHWork2/actions) بررسی کنید. [جزئیات تست](ToDoHWork2/VISUAL-QA.md).
 
+## تصاویر محیط نسخهٔ یکپارچهٔ H Suite
+
+رندرهای واقعی کنترل‌های WPF از [نسخهٔ یکپارچهٔ H Suite در کامیت 4e8706fc](https://github.com/hamerstandr/H-Suite/commit/4e8706fc4a4173dac96b1ba68827c1c5a626b4d8) و [آزمون تصویری ایزولهٔ ویندوز](https://github.com/hamerstandr/H-Suite/actions/runs/52500021182)، با دفتر و وظایف مصنوعی. تصاویر از نسخهٔ یکپارچه‌اند، نه پیش‌انتشار مستقل این مخزن. فقط وارونگی افقی خروجی RTL اصلاح شده است.
+
+![نمای بزرگ دفتر کارها](https://raw.githubusercontent.com/hamerstandr/H-Suite/42b7bc0ce5b3c37e6703ba1ebd8966858289d3f7/docs/screenshots/todo-wide.png)
+
+![نمای فشردهٔ دفتر کارها](https://raw.githubusercontent.com/hamerstandr/H-Suite/42b7bc0ce5b3c37e6703ba1ebd8966858289d3f7/docs/screenshots/todo-compact.png)
+
 ## برنامه‌های مرتبط با TrafficWatch
 
 | پروژه | اطلاعات قابل نمایش در نسخهٔ سورس |
