@@ -1,0 +1,130 @@
+name: Verified source preview
+on:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/source-prerelease.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-preview:
+    runs-on: windows-latest
+    if: github.ref == 'refs/heads/master'
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      packages: write
+    env:
+      TAG: v1.0.0-preview.1
+      PACKAGE_VERSION: 1.0.0-preview.1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Gate actual GitHub ZIP and tar of exact revision
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import os, pathlib, urllib.request, zipfile, tarfile, hashlib, re
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "todo-preview"
+          root.mkdir()
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          def download(kind):
+              target = root / ("source.zip" if kind == "zipball" else "source.tar.gz")
+              req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{kind}/{sha}", headers={"User-Agent":"ToDoHWork2-source-audit"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  data = response.read(10_000_000)
+              if len(data) >= 10_000_000: raise RuntimeError("Archive too large")
+              target.write_bytes(data)
+              return target
+          allowed = {".gitignore", ".gitattributes", "README.md", "ToDoHWork2.sln"}
+          suffixes = {".cs", ".csproj", ".xaml", ".md", ".png", ".ico", ".ps1", ".yml"}
+          def verify(name):
+              path = pathlib.PurePosixPath(name)
+              if path.is_absolute() or ".." in path.parts or "\\" in name: raise RuntimeError("Unsafe member")
+              relative = pathlib.PurePosixPath(*path.parts[1:])
+              if any(x.lower() in {"lib", "bin", "obj", ".vs"} for x in relative.parts): raise RuntimeError("Legacy or generated file: "+str(relative))
+              if str(relative) not in allowed and not (relative.parts and relative.parts[0] in {"HSuite","ToDoHWork2",".github"} and relative.suffix.lower() in suffixes):
+                  raise RuntimeError("Unexpected archive file: "+str(relative))
+              return str(relative)
+          a = {}
+          with zipfile.ZipFile(download("zipball")) as archive:
+              for item in archive.infolist():
+                  if item.is_dir(): continue
+                  if ((item.external_attr >> 16) & 0o170000) == 0o120000: raise RuntimeError("Symlink")
+                  name = verify(item.filename)
+                  if name in a: raise RuntimeError("Duplicate file")
+                  data = archive.read(item)
+                  a[name] = hashlib.sha256(data).hexdigest()
+                  target = root / "build" / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+          b = {}
+          with tarfile.open(download("tarball"), "r:gz") as archive:
+              for item in archive.getmembers():
+                  if item.isdir(): continue
+                  if not item.isfile(): raise RuntimeError("Non-file tar member")
+                  name = verify(item.name)
+                  if name in b: raise RuntimeError("Duplicate member")
+                  b[name] = hashlib.sha256(archive.extractfile(item).read()).hexdigest()
+          if a != b or "ToDoHWork2/ToDoHWork2.csproj" not in a: raise RuntimeError("ZIP/tar content mismatched")
+          print("PASS actual GitHub ZIP and tar exact SHA:", sha, len(a), "files, no legacy/vendor/generated paths")
+          (root / "sha256.txt").write_text(hashlib.sha256((root/"source.zip").read_bytes()).hexdigest()+"  source.zip\n", encoding="ascii")
+          '@ | Set-Content -LiteralPath "$env:RUNNER_TEMP\verify-todo-source.py" -Encoding utf8
+          python "$env:RUNNER_TEMP\verify-todo-source.py"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build and verify from the clean archive
+        shell: pwsh
+        run: |
+          Set-Location "$env:RUNNER_TEMP\todo-preview\build"
+          dotnet build ToDoHWork2/ToDoHWork2.csproj -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet run --project HSuite/Tests -c Release
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet exec ToDoHWork2/bin/Release/net10.0-windows/ToDoHWork2.dll --test-layout "$env:RUNNER_TEMP\todo-layout-test"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-Content "$env:RUNNER_TEMP\todo-layout-test\report.txt"
+      - name: Create non-executable developer source package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-Location "$env:RUNNER_TEMP\todo-preview"
+          @"
+          <?xml version="1.0"?>
+          <package><metadata>
+          <id>Hamed.ToDoHWork2.Source</id><version>$env:PACKAGE_VERSION</version>
+          <authors>hamerstandr</authors><description>Validated source snapshot of ToDoHWork2. Manually extract tools/source.zip; no compiled payload or auto-executed install script. Windows .NET 10 SDK required.</description>
+          <projectUrl>https://github.com/hamerstandr/ToDoHWork2</projectUrl>
+          <repository type="git" url="https://github.com/hamerstandr/ToDoHWork2" commit="$env:GITHUB_SHA"/>
+          </metadata><files><file src="source.zip" target="tools"/><file src="sha256.txt" target="tools"/></files></package>
+          "@ | Set-Content -LiteralPath "todo-source.nuspec" -Encoding utf8
+          nuget pack todo-source.nuspec -NoPackageAnalysis -OutputDirectory .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $package = "Hamed.ToDoHWork2.Source.$env:PACKAGE_VERSION.nupkg"
+          if (!(Test-Path -LiteralPath $package)) { throw "Package missing" }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $package))
+          try {
+            $entries = $zip.Entries.FullName
+            if ($entries -notcontains 'tools/source.zip' -or ($entries | Where-Object { $_ -match '\.(dll|exe|msi|ps1)$' })) { throw "Package inventory invalid" }
+          } finally { $zip.Dispose() }
+      - name: Publish new immutable source prerelease and package
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:TAG
+          $existing = git ls-remote --tags origin "refs/tags/$tag"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($existing) { throw "Tag already exists; refusing overwrite" }
+          Set-Location "$env:RUNNER_TEMP\todo-preview"
+          gh release create $tag source.zip sha256.txt --target $env:GITHUB_SHA --prerelease --title "ToDoHWork2 1.0.0-preview.1 (source only)" --notes "Verified exact source archive; Windows .NET 10 build and synthetic visual test passed. No installer or compiled package is supplied. Legacy vendor and generated files excluded." --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet nuget push "Hamed.ToDoHWork2.Source.$env:PACKAGE_VERSION.nupkg" --api-key $env:GH_TOKEN --source "https://nuget.pkg.github.com/hamerstandr/index.json"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
