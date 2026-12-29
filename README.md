@@ -2,11 +2,25 @@
 
 برنامهٔ ویندوزی مدیریت کارها با WPF. کارها در دفترهای جداگانه و به‌صورت زبانه نمایش داده می‌شوند. می‌توانید دفتر تازه بسازید، کار اضافه یا حذف کنید و فهرست را برای استفادهٔ بعدی نگه دارید. داده‌ها در یک فایل XML محلی ذخیره می‌شوند؛ همگام‌سازی ابری در این راهنما فرض نشده است.
 
-این برنامه عضو [H Suite](https://github.com/hamerstandr/TrafficWatch/blob/master/HSuite/README.md) است. [نصب‌کننده و نتایج آزمون ویندوز](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml) در مخزن مرکزی قرار دارد. برای ساخت مستقل از Windows و SDK نسخهٔ ۱۰ دات‌نت استفاده کنید. کتابخانه‌های مشترک در پوشهٔ `HSuite` همراه پروژه هستند.
+این برنامه عضو [H Suite](https://github.com/hamerstandr/H-Suite) است. [ساخت و آزمون مجموعه ویندوز](https://github.com/hamerstandr/H-Suite/actions/workflows/h-suite.yml) در مخزن مرکزی قرار دارد. برای ساخت مستقل از Windows و SDK نسخهٔ ۱۰ دات‌نت استفاده کنید. کتابخانه‌های مشترک در پوشهٔ `HSuite` همراه پروژه هستند.
 
 تغییر رنگ در H.Center به پنجره‌های متصل به H.UI منتقل می‌شود. کلید **Local companion status** در تنظیمات TrafficWatch هم ارسال آمار محدود و هم پذیرش فرمان‌های محلی از پردازه‌های همین حساب ویندوز را فعال می‌کند. در حالت پیش‌فرض هر دو خاموش‌اند. این کلید به وب‌سرور عمومی نیاز ندارد.
 
 دفترها مستقل از H.Notes هستند. یادداشت سریع در فایل متنی جدا ذخیره می‌شود.
+
+## نسخهٔ سورس مستقل — 1.0.0-preview.1
+
+رابط فارسی راست‌به‌چپ و آیکن پنجره، فهرست‌ها، وضعیت انجام کار و پیشرفت تسک‌بار با [سورس یکپارچهٔ H Suite در 8ff8218](https://github.com/hamerstandr/H-Suite/tree/8ff8218/apps/ToDoHWork2) هماهنگ شده‌اند. ارجاع‌های پروژهٔ مستقل به کتابخانه‌های خود مخزن، مدل XML و وضعیت قدیمی TrafficWatch عمداً حفظ شده‌اند. نسخهٔ مرکزی از پروتکل Hub جدید H Suite استفاده می‌کند و برای هماهنگی کامل مجموعه توصیه می‌شود.
+
+این برچسب نسخهٔ پیش‌انتشار سورس است، نه نصب‌کنندهٔ امضاشده. [Releases](https://github.com/hamerstandr/ToDoHWork2/releases) و [Packages](https://github.com/hamerstandr/ToDoHWork2/packages) فقط در صورت پایان موفق انتشار حاوی نسخه خواهند بود. فایل‌های تاریخی Telerik در `lib/` به پروژهٔ فعلی وابسته نیستند و همراه خروجی سورس جدید صادر نمی‌شوند؛ مجوز/حقوق بازنشر آن‌ها در این بازبینی تأیید نشده است. هیچ مجوز تازه‌ای اضافه یا فرض نشده است.
+
+```powershell
+dotnet build ToDoHWork2/ToDoHWork2.csproj -c Release
+dotnet run --project HSuite/Tests -c Release
+dotnet exec ToDoHWork2/bin/Release/net10.0-windows/ToDoHWork2.dll --test-layout "$env:TEMP\ToDoHWork2-VisualQA"
+```
+
+آزمون سوم چهار اندازهٔ پنجره، افزودن کار و فهرست، پیشرفت و آیکن دیالوگ را با دادهٔ مصنوعی و بدون ذخیره‌سازی شخصی می‌سنجد. آزمون واقعی همین رابط در نسخهٔ یکپارچه ثبت شده است؛ وضعیت ساخت مستقل را از [Actions](https://github.com/hamerstandr/ToDoHWork2/actions) بررسی کنید. [جزئیات تست](ToDoHWork2/VISUAL-QA.md).
 
 ## برنامه‌های مرتبط با TrafficWatch
 
@@ -25,7 +39,7 @@
 
 1. روی ویندوز، [ToDoHWork2.sln](ToDoHWork2.sln) را در Visual Studio با بستهٔ توسعهٔ دسکتاپ ‎.NET باز کنید.
 2. پروژه [ToDoHWork2](ToDoHWork2/ToDoHWork2.csproj) را به‌عنوان Startup Project انتخاب کنید. هدف پروژه `net10.0-windows` است؛ محیط ساخت باید بتواند برای ‎.NET 10 برنامهٔ WPF بسازد.
-3. پروژه را Build کنید و با F5 اجرا کنید. ساخت و اجرای ویندوز در این بازبینی آزمایش نشده است.
+3. پروژه را Build کنید و با F5 اجرا کنید. برای نتایج این نسخه، خروجی Actions و جزئیات تست بصری را بررسی کنید.
 
 [MainWindow](ToDoHWork2/MainWindow.xaml.cs) مدیریت دفترها، [Page](ToDoHWork2/Page.xaml.cs) مدیریت کارهای هر دفتر و [Database](ToDoHWork2/Database.cs) ذخیره‌سازی محلی را انجام می‌دهد.
 

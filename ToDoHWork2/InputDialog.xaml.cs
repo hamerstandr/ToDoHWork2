@@ -12,6 +12,7 @@ namespace ToDoHWork2
         public InputDialog(string message)
         {
             InitializeComponent();
+            H.UI.Glass.Attach(this,true);
             MessageText.Text = message;
             InputTextBox.Focus();
         }

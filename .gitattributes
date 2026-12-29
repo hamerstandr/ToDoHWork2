@@ -1,0 +1,5 @@
+/lib export-ignore
+/.vs export-ignore
+**/bin export-ignore
+**/obj export-ignore
+**/.vs export-ignore
