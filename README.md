@@ -2,6 +2,8 @@
 
 برنامهٔ ویندوزی مدیریت کارها با WPF. کارها در دفترهای جداگانه و به‌صورت زبانه نمایش داده می‌شوند. می‌توانید دفتر تازه بسازید، کار اضافه یا حذف کنید و فهرست را برای استفادهٔ بعدی نگه دارید. داده‌ها در یک فایل XML محلی ذخیره می‌شوند؛ همگام‌سازی ابری در این راهنما فرض نشده است.
 
+> **نسخهٔ یکپارچه و به‌روزرسانی‌ها:** توسعهٔ جاری این برنامه در [شاخهٔ اصلی H Suite](https://github.com/hamerstandr/H-Suite/tree/main/apps/ToDoHWork2) ادامه دارد. برای آخرین نسخهٔ مجموعه، [انتشارهای مرکزی H Suite](https://github.com/hamerstandr/H-Suite/releases) را دنبال کنید. [انتشار مستقل v1.0.0-preview.1](https://github.com/hamerstandr/ToDoHWork2/releases/tag/v1.0.0-preview.1) و [بستهٔ توسعه‌دهندهٔ 1.0.0-preview.1](https://github.com/hamerstandr/ToDoHWork2/pkgs/nuget/Hamed.ToDoHWork2.Source) با محتوای قبلی حفظ می‌شوند و جایگزین نصب‌کنندهٔ معتبر ویندوز نیستند.
+
 این برنامه عضو [H Suite](https://github.com/hamerstandr/H-Suite) است. [ساخت و آزمون مجموعه ویندوز](https://github.com/hamerstandr/H-Suite/actions/workflows/h-suite.yml) در مخزن مرکزی قرار دارد. برای ساخت مستقل از Windows و SDK نسخهٔ ۱۰ دات‌نت استفاده کنید. کتابخانه‌های مشترک در پوشهٔ `HSuite` همراه پروژه هستند.
 
 تغییر رنگ در H.Center به پنجره‌های متصل به H.UI منتقل می‌شود. کلید **Local companion status** در تنظیمات TrafficWatch هم ارسال آمار محدود و هم پذیرش فرمان‌های محلی از پردازه‌های همین حساب ویندوز را فعال می‌کند. در حالت پیش‌فرض هر دو خاموش‌اند. این کلید به وب‌سرور عمومی نیاز ندارد.
