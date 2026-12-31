@@ -1,5 +1,5 @@
 <Window x:Class="ToDoHWork2.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="مدیریت کارها" Icon="todo.ico" Height="560" Width="760" MinWidth="420" MinHeight="480" FlowDirection="RightToLeft" Language="fa-IR" FontFamily="Segoe UI, Tahoma" Foreground="{StaticResource TaskInk}" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+ Title="مدیریت کارها" Icon="todo.ico" Height="560" Width="760" MinWidth="420" MinHeight="480" FlowDirection="RightToLeft" Language="fa-IR" FontFamily="/H.UI;component/Fonts/#Vazirmatn, Segoe UI, Tahoma" Foreground="{StaticResource TaskInk}" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
  <Grid x:Name="LayoutRoot" Margin="12">
   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
   <Border Style="{StaticResource Card}" Margin="0,0,0,9">

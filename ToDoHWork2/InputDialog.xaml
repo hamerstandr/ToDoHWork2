@@ -1,5 +1,5 @@
 <Window x:Class="ToDoHWork2.InputDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
- Title="فهرست جدید" Icon="todo.ico" Height="250" Width="390" FlowDirection="RightToLeft" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False" FontFamily="Segoe UI, Tahoma" Foreground="{StaticResource TaskInk}" Background="#15243B" Language="fa-IR">
+ Title="فهرست جدید" Icon="todo.ico" Height="250" Width="390" FlowDirection="RightToLeft" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False" FontFamily="/H.UI;component/Fonts/#Vazirmatn, Segoe UI, Tahoma" Foreground="{StaticResource TaskInk}" Background="#15243B" Language="fa-IR">
  <Border Style="{StaticResource Card}" Margin="12">
   <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
    <StackPanel><TextBlock Text="فهرست جدید" FontSize="19" FontWeight="SemiBold"/><TextBlock x:Name="MessageText" FontSize="13" Foreground="{StaticResource TaskMuted}" TextWrapping="Wrap" Margin="0,5,0,8"/></StackPanel>
